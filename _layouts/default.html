@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<div class="top"><div class="wrap">
+<a class="brand" href="index.html">Road Trips from Delhi</a>
+<p class="tag">Day trips and short drives, from someone who drives them every week</p>
+<nav>
+<a href="index.html"{% if page.name == "index.html" %} class="on"{% endif %}>Home</a>
+<a href="about.html"{% if page.name == "about.html" %} class="on"{% endif %}>About</a>
+<details id="blogs"><summary{% if page.blog %} class="on"{% endif %}>Blogs</summary>
+<div class="drop">
+{% assign menu = site.html_pages | where: "blog", true | sort: "menu_order", "last" %}{% for b in menu %}<a href="{{ b.name }}"{% if b.name == page.name %} aria-current="page"{% endif %}>{{ b.menu_title | default: b.title | escape }}</a>
+{% endfor %}</div></details>
+</nav>
+</div></div>
+<main class="wrap">
+{{ content }}</main>
+<footer>© Ankit Sugar · <a href="https://discoverindiabycar.com/">Discover India By Car</a>, New Delhi</footer>
+<script>
+(function(){var d=document.getElementById('blogs');
+document.addEventListener('click',function(e){if(!d.contains(e.target))d.open=false;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')d.open=false;});})();
+</script>
+</body>
+</html>

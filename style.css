@@ -6,7 +6,16 @@ a{color:var(--accent)}
 .wrap{max-width:780px;margin:0 auto}
 .brand{color:#fff;text-decoration:none;font-size:24px;font-weight:700}
 .tag{margin:2px 0 12px;font-size:14px;opacity:.85}
-nav a{color:#fff;margin-right:16px;font-size:15px;text-decoration:none;border-bottom:2px solid var(--accent2);display:inline-block;margin-bottom:6px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:16px}
+nav>a,nav summary{color:#fff;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;cursor:pointer}
+nav>a:hover,nav summary:hover,nav .on{border-bottom-color:var(--accent2)}
+nav details{position:relative}
+nav summary{list-style:none}
+nav summary::-webkit-details-marker{display:none}
+nav summary::after{content:"";display:inline-block;margin-left:7px;border:5px solid transparent;border-top-color:currentColor;transform:translateY(3px)}
+.drop{position:absolute;left:-14px;top:100%;z-index:10;min-width:250px;max-height:70vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:6px 0}
+.drop a{display:block;padding:10px 16px;color:var(--ink);text-decoration:none;line-height:1.4}
+.drop a:hover,.drop a[aria-current]{background:var(--bg);color:var(--accent)}
 main{padding:28px 16px 40px}
 h1{font-size:32px;line-height:1.25;margin:0 0 8px}
 h2{font-size:22px;margin:32px 0 8px}
@@ -19,4 +28,4 @@ h2{font-size:22px;margin:32px 0 8px}
 table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
 th,td{border:1px solid var(--line);padding:8px;text-align:left;background:#fff}
 footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;font-size:14px;color:var(--muted)}
-@media(max-width:520px){h1{font-size:26px}}
+@media(max-width:520px){nav details{position:static}.top .wrap{position:relative}.drop{left:0;right:0}h1{font-size:26px}}

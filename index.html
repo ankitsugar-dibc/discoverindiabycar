@@ -1,19 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Road Trips from Delhi | Day trips and short drives by a local driver</title>
-<meta name="description" content="Honest guides to the best day trips and short road trips from Delhi: Mathura and Vrindavan, Haridwar and Rishikesh, Jaipur and Rajasthan, written by Ankit Sugar.">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<div class="top"><div class="wrap">
-<a class="brand" href="index.html">Road Trips from Delhi</a>
-<p class="tag">Day trips and short drives, from someone who drives them every week</p>
-<nav><a href="index.html">Home</a><a href="agra.html">Agra</a><a href="mathura-vrindavan.html">Mathura &amp; Vrindavan</a><a href="haridwar-rishikesh.html">Haridwar &amp; Rishikesh</a><a href="rajasthan.html">Jaipur &amp; Rajasthan</a><a href="about.html">About</a></nav>
-</div></div>
-<main class="wrap">
+---
+layout: default
+title: "Road Trips from Delhi | Day trips and short drives by a local driver"
+description: "Honest guides to the best day trips and short road trips from Delhi: Mathura and Vrindavan, Haridwar and Rishikesh, Jaipur and Rajasthan, written by Ankit Sugar."
+---
 <h1>Where to go from Delhi, and how long it really takes</h1>
 <p class="by">By Ankit Sugar</p>
 
@@ -22,11 +11,8 @@
 
 <h2>Pick a trip</h2>
 <div class="grid">
-<div class="box"><h3><a href="agra.html">Agra &amp; the Taj Mahal</a></h3><p>About 3.5 to 4 hours away. Hour-by-hour plans for one day, overnight or two nights.</p></div>
-<div class="box"><h3><a href="mathura-vrindavan.html">Mathura &amp; Vrindavan</a></h3><p>About 3 to 3.5 hours away. Krishna's birthplace and thousands of temples. Best as a long day trip.</p></div>
-<div class="box"><h3><a href="haridwar-rishikesh.html">Haridwar &amp; Rishikesh</a></h3><p>About 5 to 6 hours away. The Ganga aarti, yoga and the Himalayan foothills. Better over 2 to 3 days.</p></div>
-<div class="box"><h3><a href="rajasthan.html">Jaipur &amp; Rajasthan</a></h3><p>About 5 to 6 hours to Jaipur. Forts, palaces and desert towns. From a weekend to two weeks.</p></div>
-</div>
+{% assign blogs = site.html_pages | where: "blog", true | sort: "menu_order", "last" %}{% for b in blogs %}<div class="box"><h3><a href="{{ b.name }}">{{ b.menu_title | default: b.title | escape }}</a></h3><p>{{ b.card_text | default: b.description | escape }}</p></div>
+{% endfor %}</div>
 
 <h2>Quick comparison</h2>
 <table>
@@ -48,7 +34,3 @@
 </ul>
 
 <p>These guides are written by Ankit Sugar of <a href="https://discoverindiabycar.com/">Discover India By Car</a>, a small private car and driver company in New Delhi.</p>
-</main>
-<footer>© Ankit Sugar · <a href="https://discoverindiabycar.com/">Discover India By Car</a>, New Delhi</footer>
-</body>
-</html>
